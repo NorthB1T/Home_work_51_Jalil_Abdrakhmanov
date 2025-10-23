@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кот</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h2>Вас приветствует симулятор кота</h2>
+        <p>Для начала введите имя кота</p>
+
+        <form action="{% url 'index' %}" method="post">
+            {% csrf_token %}
+            <input type="text" name="cat_name" placeholder="введите имя кота" required>
+            <br><br>
+            <input type="submit" value="создать">
+        </form>
+    </div>
+</body>
+</html>
